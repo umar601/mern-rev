@@ -1,0 +1,13 @@
+<%- include("includes/header.ejs") -%>
+<body>
+
+    <form action="/edit/<%=post.id%>?_method=patch" method="post">
+    <textarea name="post" id=""><%= post.post %></textarea>
+    <button>submit</button>
+
+    </form>
+
+    
+    
+</body>
+</html>

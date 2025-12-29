@@ -1,0 +1,25 @@
+<%- include("includes/header.ejs") -%>
+<body>
+
+    
+<% for(post of posts){ %>
+    <div>
+        <h1><%= post.name %></h1>
+        <p><%= post.post %></p>
+        <p>likes <%= post.likes %></p>
+        <p>shares <%= post.shares %></p>
+        <p>reposts <%= post.repost %></p>
+        <a href="/view/<%= post.id %>">view</a>
+        <a href="/edit/<%= post.id %>">edit</a>
+        <form action="/posts/<%= post.id %>?_method=delete" method="post">
+            <button>delete</button>
+        </form>
+    </div>
+<% } %>
+    <form action="/posts" method="post">
+        <input type="text" name="post" id="" placeholder="enter the ">
+        <button>send</button>
+    </form>
+    
+</body>
+</html>
